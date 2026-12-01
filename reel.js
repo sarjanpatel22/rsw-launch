@@ -172,6 +172,12 @@
       if (kind === 'kick') kick = 1;
       // The drop: the channels start flipping a bar later, on the downbeat
       if (kind === 'drop' && written && !firstCut) firstCut = t + 4 * BEAT;
+      // The score's hit for the next channel: it comes on now, and the timing after it is set from here,
+      // so a slow frame can't leave the pictures behind the music
+      if (kind === 'cut' && firstCut && !reduce) {
+        firstCut = t - (next - 1) * HOLD;
+        cut(next);
+      }
     }
     kick *= Math.exp(-dt * 9);
     document.documentElement.style.setProperty('--kick', kick.toFixed(3));
@@ -199,7 +205,7 @@
         staticEl.classList.add('on');
         sound.brush(1); // the hiss of the channel changing
       }
-      if (t >= due) cut(next);
+      if (t >= due + (soundOn() && !reduce ? 0.3 : 0)) cut(next); // with sound on, only if the score's hit is late
     }
     if (statik) drawStatic();
     if (CHANNELS[current]?.k === 'thermal') drawHeat();

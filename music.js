@@ -70,6 +70,7 @@ window.rswSound = (() => {
       return param;
     };
     const pan = (node, side) => {
+      if (!ctx.createStereoPanner) return node; // an older iPhone: no left and right, but nothing breaks
       const panner = ctx.createStereoPanner();
       panner.pan.value = side;
       return node.connect(panner);
@@ -409,6 +410,7 @@ window.rswSound = (() => {
       const chord = CHORDS[i >> 1];
       // Each chord change is a channel change: it lands on a stab or a braam
       if (s === 0 && i % 2 === 0) {
+        beat('cut', t);
         crash(t, lift ? 0.17 : 0.13);
         lowStrings(t, chord.root, 2 * BAR - 0.1);
         if (lift || i === 4) braam(t, chord.root, 2 * BAR - 0.2, lift ? 1.1 : 1);
@@ -457,6 +459,7 @@ window.rswSound = (() => {
       subDrop(at, 0.4);
       crash(at, 0.2);
       beat('kick', at);
+      beat('cut', at);
       droneTo(0.07, at);
     }
 
@@ -622,7 +625,8 @@ window.rswSound = (() => {
       return new Promise((resolve) => setTimeout(() => resolve(ctx?.state === 'running'), 60));
     },
     enable,
-    // The beats heard since the last call (kick, clap, drop), for reel.js to move the picture with.
+    // The beats heard since the last call (kick, clap, drop, and cut: a channel change), for reel.js to
+    // move the picture with.
     // Allows for the speakers' delay; beats older than a moment are dropped (the page was hidden).
     beats() {
       if (!on || !live) return [];
