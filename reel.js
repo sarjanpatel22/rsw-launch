@@ -1,8 +1,8 @@
 // ---------- RSW coming soon: RSW TV ----------
-// One page where the themes keep coming. It opens on the teaser's own red ink: the RSW logo (the Beast
-// Mask) brushed on in four broad passes and the seal stamped, while the koto plays and the music rises. On the drop the set starts
+// One page where the themes keep coming. It opens on the teaser's own red ink: the RSW logo (the Core
+// Block Monogram) brushed on in four broad passes and the seal stamped, while the koto plays and the music rises. On the drop the set starts
 // flipping channels, one every two bars, and each is a whole different world: manga, liquid chrome,
-// volt, riso, stickers, a Swiss poster, thermal heat, and last the RSW Beast Mask logo itself. A burst of static comes
+// volt, riso, stickers, a Swiss poster, thermal heat, and last the RSW logo itself. A burst of static comes
 // between them, then it's back to the ink, round and round. A countdown to the launch (February 2027) ticks underneath. The first
 // teaser's soundtrack (music.js) scores it. With reduced motion there's no static or movement; the channels just change every 6 s.
 (() => {
