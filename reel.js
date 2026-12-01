@@ -1,10 +1,10 @@
 // ---------- RSW coming soon: RSW TV ----------
 // One page where the themes keep coming. It opens on the teaser's own red ink: the RSW logo (the Core
-// Block Monogram) brushed on in four broad passes and the seal stamped, while the koto plays and the music rises. On the drop the set starts
+// Block Monogram) brushed on in four broad passes and the seal stamped, while a clock ticks and the music rises. On the drop the set starts
 // flipping channels, one every two bars, and each is a whole different world: manga, liquid chrome,
 // volt, riso, stickers, a Swiss poster, thermal heat, and last the RSW logo itself. A burst of static comes
-// between them, then it's back to the ink, round and round. A countdown to the launch (February 2027) ticks underneath. The first
-// teaser's soundtrack (music.js) scores it. With reduced motion there's no static or movement; the channels just change every 6 s.
+// between them, then it's back to the ink, round and round. A countdown to the launch (February 2027) ticks underneath. A
+// movie-trailer score (music.js) scores it, landing every channel on a hit. With reduced motion there's no static or movement; the channels just change every 6 s.
 (() => {
   const $ = (s) => document.querySelector(s);
   const CHANNELS = [
@@ -18,7 +18,7 @@
     { k: 'thermal', tone: 'dark' },
     { k: 'mask', tone: 'dark' }, // the logo's own channel ends each round
   ];
-  const BEAT = 60 / 130; // the soundtrack's tempo, s
+  const BEAT = 60 / 120; // the soundtrack's tempo, s
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const HOLD = reduce ? 6 : 8 * BEAT; // each channel runs two bars
   // The ink, timed with reel.css: the brush reaches the W, RSW is done (the seal); then the drop
@@ -79,7 +79,7 @@
       return;
     }
     show(n);
-    sound.cue('written', CHANNELS[n].k); // a taiko hit as it lands
+    sound.cue('written', CHANNELS[n].k); // it lands on the score's hit for it
     next = n + 1;
   }
 
